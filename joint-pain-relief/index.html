@@ -117,6 +117,7 @@
     .reveal.in-view { opacity: 1; transform: none; }
     @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
   </style>
+  <link rel="stylesheet" href="/assets/site-nav.css" />
 </head>
 <body>
 
@@ -127,10 +128,37 @@
         <li><a href="/">Home</a></li>
         <li><a href="/reviews/">Reviews</a></li>
         <li><a href="/blog/">Blog</a></li>
+        <li class="dropdown">
+          <button class="dropdown-trigger">Pillars <svg class="caret" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <ul class="dropdown-menu">
+            <li><a href="/sleep-recovery/">Sleep &amp; Recovery</a></li>
+            <li><a href="/energy-metabolism/">Energy &amp; Metabolism</a></li>
+            <li><a href="/joint-pain-relief/">Joint &amp; Pain Relief</a></li>
+            <li><a href="/brain-mental-clarity/">Brain &amp; Clarity</a></li>
+          </ul>
+        </li>
+        <li><a href="/about.html">About</a></li>
         <li><a href="/optin-page.html" class="nav-cta">Free Guide</a></li>
       </ul>
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
     </div>
   </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/reviews/">Reviews</a></li>
+      <li><a href="/blog/">Blog</a></li>
+      <li><a href="/sleep-recovery/">Sleep &amp; Recovery</a></li>
+      <li><a href="/energy-metabolism/">Energy &amp; Metabolism</a></li>
+      <li><a href="/joint-pain-relief/">Joint &amp; Pain Relief</a></li>
+      <li><a href="/brain-mental-clarity/">Brain &amp; Clarity</a></li>
+      <li><a href="/about.html">About</a></li>
+    </ul>
+    <a href="/optin-page.html" class="mobile-cta">Get the Free Guide →</a>
+  </div>
 
   <!-- CATEGORY HERO -->
   <section class="cat-hero">
@@ -191,7 +219,7 @@
         </div>
         <div class="article-item">
           <div>
-            <h3><a href="/blog/joint-pain-worse-after-40.html">5 Things Making Your Joint Pain Worse After 40</a></h3>
+            <h3><a href="/blog/joint-pain-worse-after-40.html">5 Habits That Could Be Making Your Joint Pain Worse After 40</a></h3>
             <p>Most joint pain at this age isn't just ageing — it's lifestyle factors that are surprisingly fixable, from sitting too long to skipping warm-ups on cold tissue.</p>
             <p class="article-meta">11 Jun 2026 &nbsp;·&nbsp; 4 min read</p>
           </div>
@@ -224,5 +252,6 @@
       els.forEach(function (el) { io.observe(el); });
     })();
   </script>
+  <script src="/assets/site-nav.js" defer></script>
 </body>
 </html>

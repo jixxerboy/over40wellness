@@ -63,6 +63,7 @@
     .sources { font-size: 0.85rem; color: var(--text-muted); }
     .sources a { text-decoration: underline; }
   </style>
+  <link rel="stylesheet" href="/assets/site-nav.css" />
 </head>
 <body>
   <nav>
@@ -70,11 +71,39 @@
       <a href="/" class="logo"><img src="/images/logo.png" alt="Over 40 Wellness" /><span class="logo-text">Over40<span>Wellness</span></span></a>
       <ul class="nav-links">
         <li><a href="/">Home</a></li>
+        <li><a href="/reviews/">Reviews</a></li>
         <li><a href="/blog/">Blog</a></li>
+        <li class="dropdown">
+          <button class="dropdown-trigger">Pillars <svg class="caret" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <ul class="dropdown-menu">
+            <li><a href="/sleep-recovery/">Sleep &amp; Recovery</a></li>
+            <li><a href="/energy-metabolism/">Energy &amp; Metabolism</a></li>
+            <li><a href="/joint-pain-relief/">Joint &amp; Pain Relief</a></li>
+            <li><a href="/brain-mental-clarity/">Brain &amp; Clarity</a></li>
+          </ul>
+        </li>
+        <li><a href="/about.html">About</a></li>
         <li><a href="/optin-page.html" class="nav-cta">Free Guide</a></li>
       </ul>
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
     </div>
   </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/reviews/">Reviews</a></li>
+      <li><a href="/blog/">Blog</a></li>
+      <li><a href="/sleep-recovery/">Sleep &amp; Recovery</a></li>
+      <li><a href="/energy-metabolism/">Energy &amp; Metabolism</a></li>
+      <li><a href="/joint-pain-relief/">Joint &amp; Pain Relief</a></li>
+      <li><a href="/brain-mental-clarity/">Brain &amp; Clarity</a></li>
+      <li><a href="/about.html">About</a></li>
+    </ul>
+    <a href="/optin-page.html" class="mobile-cta">Get the Free Guide →</a>
+  </div>
 
     <section class="post-hero">
     <div class="post-hero-inner">
@@ -173,5 +202,6 @@
       els.forEach(function (el) { io.observe(el); });
     })();
   </script>
+  <script src="/assets/site-nav.js" defer></script>
 </body>
 </html>
