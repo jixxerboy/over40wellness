@@ -52,3 +52,31 @@
   to = "https://12e1chtn8zw1sp0ctgmde743q8.hop.clickbank.net/?&traffic_source=blog"
   status = 302
   force = true
+
+# Derila Ergo — TikTok (bio link / video captions). Added 1 Dec 2026.
+[[redirects]]
+  from = "/go/derila-ergo-tiktok"
+  to = "https://56c08dov2-6yrnb-kknabau3w9.hop.clickbank.net/?&traffic_source=tiktok"
+  status = 302
+  force = true
+
+# Derila Ergo — YouTube (Shorts descriptions). Added 1 Dec 2026.
+[[redirects]]
+  from = "/go/derila-ergo-youtube"
+  to = "https://dd64bilq1duatlf8sfygq608vm.hop.clickbank.net/?&traffic_source=youtube"
+  status = 302
+  force = true
+
+# Derila Ergo — Facebook (first comments). Added 1 Dec 2026.
+[[redirects]]
+  from = "/go/derila-ergo-facebook"
+  to = "https://266c16tw91111u78tlngkaxeyy.hop.clickbank.net/?&traffic_source=facebook"
+  status = 302
+  force = true
+
+# Derila Ergo — Instagram (bio link / Story sticker). Added 1 Dec 2026.
+[[redirects]]
+  from = "/go/derila-ergo-instagram"
+  to = "https://f61ba9kp1162woa0njtgi454xr.hop.clickbank.net/?&traffic_source=instagram"
+  status = 302
+  force = true
