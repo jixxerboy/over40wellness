@@ -45,3 +45,10 @@
   to = "https://2c35aavp0zt62q5pv4t9193gao.hop.clickbank.net/?tid=instagram&w=transcript"
   status = 302
   force = true
+
+# Derila Ergo — website (all "Check price" buttons). Approved 1 Dec 2026 ($55 CPA per sale).
+[[redirects]]
+  from = "/go/derila-ergo"
+  to = "https://12e1chtn8zw1sp0ctgmde743q8.hop.clickbank.net/?&traffic_source=blog"
+  status = 302
+  force = true
