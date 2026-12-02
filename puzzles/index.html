@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="canonical" href="https://over40wellness.com/puzzles/" />
   <title>Puzzles – Over 40 Wellness</title>
-  <meta name="description" content="Free daily puzzles for grown-ups: a new Sudoku every day at four levels, from Easy to Expert. No sign-up, works on your phone." />
+  <meta name="description" content="Free daily puzzles for grown-ups: a new Sudoku, Balance and Garden Plots logic puzzle every day. No sign-up, works on your phone." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Puzzles" />
-  <meta property="og:description" content="Free daily puzzles for grown-ups: a new Sudoku every day at four levels, from Easy to Expert. No sign-up, works on your phone." />
+  <meta property="og:description" content="Free daily puzzles for grown-ups: a new Sudoku, Balance and Garden Plots logic puzzle every day. No sign-up, works on your phone." />
   <meta property="og:url" content="https://over40wellness.com/puzzles/" />
   <meta name="twitter:card" content="summary" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -79,12 +79,13 @@
     .puzzle-card .btn { display: inline-block; background: var(--cta); color: #fff; padding: 0.6rem 1.3rem; border-radius: 6px; font-weight: 600; }
     .puzzle-card .btn:hover { background: var(--cta-hover); }
     .puzzle-card.soon { background: var(--green-pale); border-style: dashed; }
-    .puzzle-icon { font-size: 2rem; line-height: 1; }
+    .puzzle-icon { width: 52px; height: 52px; border-radius: 12px; background: var(--green-light, #EAF3DE); color: var(--green); display: flex; align-items: center; justify-content: center; }
+    .puzzle-card.soon .puzzle-icon { background: #fff; color: var(--text-muted); }
     @media (max-width: 640px) { .puzzle-grid { grid-template-columns: 1fr; } .game-wrap { padding: 1.1rem 0.6rem 0.5rem; } }
   </style>
   <link rel="stylesheet" href="/assets/site-nav.css?v=2" />
   <link rel="stylesheet" href="/assets/site-social.css?v=2" />
-  <link rel="stylesheet" href="/assets/whats-new.css?v=1" />
+  <link rel="stylesheet" href="/assets/whats-new.css?v=2" />
 </head>
 <body>
   <nav>
@@ -119,7 +120,7 @@
       <li><a href="/reviews/">Reviews</a></li>
       <li><a href="/blog/">Blog</a></li>
       <li><a href="/recipes/">Recipes</a></li>
-      <li><a href="/puzzles/sudoku.html">Daily Sudoku</a></li>
+      <li><a href="/puzzles/">Daily Puzzles</a></li>
       <li><a href="/sleep-recovery/">Sleep &amp; Recovery</a></li>
       <li><a href="/energy-metabolism/">Energy &amp; Metabolism</a></li>
       <li><a href="/joint-pain-relief/">Joint &amp; Pain Relief</a></li>
@@ -143,15 +144,27 @@
 
   <div class="puzzle-grid">
     <div class="puzzle-card">
-      <div class="puzzle-icon" aria-hidden="true">🔢</div>
+      <div class="puzzle-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M9.2 3.5v17M14.8 3.5v17M3.5 9.2h17M3.5 14.8h17"/></svg></div>
       <h2>Daily Sudoku</h2>
       <p>A new puzzle every day at four levels, from Easy to a properly tough Expert.</p>
       <a class="btn" href="/puzzles/sudoku.html">Play today's Sudoku →</a>
     </div>
+    <div class="puzzle-card">
+      <div class="puzzle-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><circle cx="8.6" cy="8.6" r="2.4" fill="currentColor" stroke="none"/><rect x="13" y="13" width="4.6" height="4.6" rx="1" fill="#E8772E" stroke="none"/><circle cx="15.3" cy="8.6" r="2.2"/><rect x="6.4" y="13" width="4.6" height="4.6" rx="1"/></svg></div>
+      <h2>Daily Balance</h2>
+      <p>Fill the grid with green and orange so every row and column balances. Pure logic, three levels.</p>
+      <a class="btn" href="/puzzles/balance.html">Play today's Balance →</a>
+    </div>
+    <div class="puzzle-card">
+      <div class="puzzle-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M12 3.5v8.5h8.5M3.5 12H8v8.5"/><circle cx="16.2" cy="16.2" r="1.3" fill="currentColor"/><path d="M16.2 13.3v.6M16.2 18.5v.6M13.3 16.2h.6M18.5 16.2h.6"/></svg></div>
+      <h2>Daily Garden Plots</h2>
+      <p>Plant one flower in every row, column and coloured plot, with no two touching. Three levels.</p>
+      <a class="btn" href="/puzzles/garden-plots.html">Play today's Garden Plots →</a>
+    </div>
     <div class="puzzle-card soon">
-      <div class="puzzle-icon" aria-hidden="true">✏️</div>
-      <h2>Weekly Crossword</h2>
-      <p>Coming soon: a themed crossword every week.</p>
+      <div class="puzzle-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v4M12 16v4M4 12h4M16 12h4"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg></div>
+      <h2>More coming soon</h2>
+      <p>New daily puzzles are on the way, including a weekly crossword.</p>
     </div>
   </div>
 
@@ -180,6 +193,6 @@
   </script>
   <script src="/assets/site-nav.js" defer></script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6d979d929ba44146b17b89abeb07457b"}'></script><!-- End Cloudflare Web Analytics -->
-  <script src="/assets/whats-new.js?v=1" defer></script>
+  <script src="/assets/whats-new.js?v=5" defer></script>
 </body>
 </html>

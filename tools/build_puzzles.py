@@ -42,7 +42,8 @@ EXTRA_CSS = """
     .puzzle-card .btn { display: inline-block; background: var(--cta); color: #fff; padding: 0.6rem 1.3rem; border-radius: 6px; font-weight: 600; }
     .puzzle-card .btn:hover { background: var(--cta-hover); }
     .puzzle-card.soon { background: var(--green-pale); border-style: dashed; }
-    .puzzle-icon { font-size: 2rem; line-height: 1; }
+    .puzzle-icon { width: 52px; height: 52px; border-radius: 12px; background: var(--green-light, #EAF3DE); color: var(--green); display: flex; align-items: center; justify-content: center; }
+    .puzzle-card.soon .puzzle-icon { background: #fff; color: var(--text-muted); }
     @media (max-width: 640px) { .puzzle-grid { grid-template-columns: 1fr; } .game-wrap { padding: 1.1rem 0.6rem 0.5rem; } }
 """
 
@@ -131,9 +132,126 @@ sudoku = head(
 
 """ + BOTTOM.replace("</body>", '  <script src="/assets/sudoku-engine.js?v=1"></script>\n  <script src="/assets/sudoku.js?v=2"></script>\n</body>', 1)
 
+balance = head(
+    "Daily Balance: a New Logic Puzzle Every Day",
+    "A free daily logic puzzle: fill the grid with green and orange so every row and column balances. Three levels, a new puzzle every day, no sign-up.",
+    "https://over40wellness.com/puzzles/balance.html",
+    '  <link rel="stylesheet" href="/assets/sudoku.css?v=2" />\n  <link rel="stylesheet" href="/assets/balance.css?v=1" />\n',
+) + TOP + """
+
+  <section class="post-hero" style="padding: 2rem 1.5rem 1.4rem;">
+    <div class="post-hero-inner">
+      <span class="post-tag brain">Puzzles · Brain &amp; Clarity</span>
+      <h1>Daily Balance</h1>
+      <p class="post-meta" style="margin-top:0.4rem">A new logic puzzle every day at three levels. Free, no sign-up.</p>
+    </div>
+  </section>
+
+  <div class="game-wrap">
+    <div id="balance-app"><p style="text-align:center;color:var(--text-muted)">Loading today's puzzle…</p></div>
+    <noscript><p style="text-align:center">The puzzle needs JavaScript switched on in your browser.</p></noscript>
+  </div>
+
+  <article class="post-body below">
+    <a href="/puzzles/" class="back-link">← All puzzles</a>
+
+    <details class="howto" open>
+      <summary>How to play</summary>
+      <ul>
+        <li>Fill every square with <strong>green</strong> or <strong>orange</strong>.</li>
+        <li>Every row and every column must have the <strong>same number</strong> of each colour.</li>
+        <li><strong>No three in a row:</strong> never three of the same colour next to each other, across or down.</li>
+        <li>Tap a square once for green, twice for orange, three times to clear it. Squares that break a rule turn red.</li>
+        <li>There's always exactly one answer, and you never need to guess.</li>
+      </ul>
+    </details>
+
+    <h2>Tips to get started</h2>
+    <ul>
+      <li><strong>Look for pairs:</strong> two greens side by side means the squares at each end must be orange.</li>
+      <li><strong>Look for gaps:</strong> green, empty, green means the middle must be orange.</li>
+      <li><strong>Count:</strong> once a row has all the greens it needs, the rest of that row is orange.</li>
+    </ul>
+    <p>Everyone gets the same puzzles each day, and a fresh set arrives at midnight (UK time).</p>
+
+    <div class="read-more">
+      <p>More puzzles and reading:</p>
+      <ul>
+        <li><a href="/puzzles/sudoku.html">Today's Daily Sudoku</a></li>
+        <li><a href="/puzzles/garden-plots.html">Today's Daily Garden Plots</a></li>
+        <li><a href="/blog/brain-sharp-habits-over-40.html">Daily habits to keep your brain sharp after 40</a></li>
+      </ul>
+    </div>
+
+    <div class="cta-box">
+      <p>Want a simple plan to reset your health after 40?</p>
+      <a href="/optin-page.html">Get the Free Guide →</a>
+    </div>
+  </article>
+
+""" + BOTTOM.replace("</body>", '  <script src="/assets/balance.js?v=1"></script>\n</body>', 1)
+
+garden = head(
+    "Daily Garden Plots: a New Logic Puzzle Every Day",
+    "A free daily logic puzzle: plant one flower in every row, column and coloured plot, with no two flowers touching. Three levels, a new puzzle every day, no sign-up.",
+    "https://over40wellness.com/puzzles/garden-plots.html",
+    '  <link rel="stylesheet" href="/assets/sudoku.css?v=2" />\n  <link rel="stylesheet" href="/assets/garden.css?v=1" />\n',
+) + TOP + """
+
+  <section class="post-hero" style="padding: 2rem 1.5rem 1.4rem;">
+    <div class="post-hero-inner">
+      <span class="post-tag brain">Puzzles · Brain &amp; Clarity</span>
+      <h1>Daily Garden Plots</h1>
+      <p class="post-meta" style="margin-top:0.4rem">A new logic puzzle every day at three levels. Free, no sign-up.</p>
+    </div>
+  </section>
+
+  <div class="game-wrap">
+    <div id="garden-app"><p style="text-align:center;color:var(--text-muted)">Loading today's puzzle…</p></div>
+    <noscript><p style="text-align:center">The puzzle needs JavaScript switched on in your browser.</p></noscript>
+  </div>
+
+  <article class="post-body below">
+    <a href="/puzzles/" class="back-link">← All puzzles</a>
+
+    <details class="howto" open>
+      <summary>How to play</summary>
+      <ul>
+        <li>Plant <strong>one flower 🌼</strong> in every <strong>row</strong>, every <strong>column</strong> and every <strong>coloured plot</strong>.</li>
+        <li>Flowers need room to grow: <strong>no two flowers can touch</strong>, not even corner to corner.</li>
+        <li>Tap a square once to mark it ✕ (no flower here), twice to plant a flower, three times to clear it.</li>
+        <li>Flowers that break a rule get a red ring. There's always exactly one answer.</li>
+      </ul>
+    </details>
+
+    <h2>Tips to get started</h2>
+    <ul>
+      <li><strong>Start with the smallest plots.</strong> A plot that's a single square must hold a flower.</li>
+      <li><strong>Cross out the neighbours.</strong> Once you plant a flower, mark ✕ on its row, its column, its plot and the 8 squares around it.</li>
+      <li><strong>Look for plots in a line.</strong> If a plot sits entirely in one row, its flower takes that row, so cross out the rest of the row.</li>
+    </ul>
+    <p>Everyone gets the same puzzles each day, and a fresh set arrives at midnight (UK time).</p>
+
+    <div class="read-more">
+      <p>More puzzles and reading:</p>
+      <ul>
+        <li><a href="/puzzles/sudoku.html">Today's Daily Sudoku</a></li>
+        <li><a href="/puzzles/balance.html">Today's Daily Balance</a></li>
+        <li><a href="/blog/brain-sharp-habits-over-40.html">Daily habits to keep your brain sharp after 40</a></li>
+      </ul>
+    </div>
+
+    <div class="cta-box">
+      <p>Want a simple plan to reset your health after 40?</p>
+      <a href="/optin-page.html">Get the Free Guide →</a>
+    </div>
+  </article>
+
+""" + BOTTOM.replace("</body>", '  <script src="/assets/garden.js?v=1"></script>\n</body>', 1)
+
 index = head(
     "Puzzles",
-    "Free daily puzzles for grown-ups: a new Sudoku every day at four levels, from Easy to Expert. No sign-up, works on your phone.",
+    "Free daily puzzles for grown-ups: a new Sudoku, Balance and Garden Plots logic puzzle every day. No sign-up, works on your phone.",
     "https://over40wellness.com/puzzles/",
 ) + TOP + """
 
@@ -144,15 +262,27 @@ index = head(
 
   <div class="puzzle-grid">
     <div class="puzzle-card">
-      <div class="puzzle-icon" aria-hidden="true">🔢</div>
+      <div class="puzzle-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M9.2 3.5v17M14.8 3.5v17M3.5 9.2h17M3.5 14.8h17"/></svg></div>
       <h2>Daily Sudoku</h2>
       <p>A new puzzle every day at four levels, from Easy to a properly tough Expert.</p>
       <a class="btn" href="/puzzles/sudoku.html">Play today's Sudoku →</a>
     </div>
+    <div class="puzzle-card">
+      <div class="puzzle-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><circle cx="8.6" cy="8.6" r="2.4" fill="currentColor" stroke="none"/><rect x="13" y="13" width="4.6" height="4.6" rx="1" fill="#E8772E" stroke="none"/><circle cx="15.3" cy="8.6" r="2.2"/><rect x="6.4" y="13" width="4.6" height="4.6" rx="1"/></svg></div>
+      <h2>Daily Balance</h2>
+      <p>Fill the grid with green and orange so every row and column balances. Pure logic, three levels.</p>
+      <a class="btn" href="/puzzles/balance.html">Play today's Balance →</a>
+    </div>
+    <div class="puzzle-card">
+      <div class="puzzle-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M12 3.5v8.5h8.5M3.5 12H8v8.5"/><circle cx="16.2" cy="16.2" r="1.3" fill="currentColor"/><path d="M16.2 13.3v.6M16.2 18.5v.6M13.3 16.2h.6M18.5 16.2h.6"/></svg></div>
+      <h2>Daily Garden Plots</h2>
+      <p>Plant one flower in every row, column and coloured plot, with no two touching. Three levels.</p>
+      <a class="btn" href="/puzzles/garden-plots.html">Play today's Garden Plots →</a>
+    </div>
     <div class="puzzle-card soon">
-      <div class="puzzle-icon" aria-hidden="true">✏️</div>
-      <h2>Weekly Crossword</h2>
-      <p>Coming soon: a themed crossword every week.</p>
+      <div class="puzzle-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v4M12 16v4M4 12h4M16 12h4"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg></div>
+      <h2>More coming soon</h2>
+      <p>New daily puzzles are on the way, including a weekly crossword.</p>
     </div>
   </div>
 
@@ -161,4 +291,6 @@ index = head(
 os.makedirs(os.path.join(SITE, "puzzles"), exist_ok=True)
 open(os.path.join(SITE, "puzzles", "sudoku.html"), "w").write(sudoku)
 open(os.path.join(SITE, "puzzles", "index.html"), "w").write(index)
-print("built puzzles/index.html and puzzles/sudoku.html")
+open(os.path.join(SITE, "puzzles", "balance.html"), "w").write(balance)
+open(os.path.join(SITE, "puzzles", "garden-plots.html"), "w").write(garden)
+print("built puzzles/index.html, sudoku.html, balance.html and garden-plots.html")

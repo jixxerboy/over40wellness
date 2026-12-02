@@ -11,8 +11,8 @@ import glob, os
 
 SITE = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 SKIP = {"optin-page.html", "google180f05ff848d90d3.html"}
-CSS_TAG = '<link rel="stylesheet" href="/assets/whats-new.css?v=1" />'
-JS_TAG = '<script src="/assets/whats-new.js?v=1" defer></script>'
+CSS_TAG = '<link rel="stylesheet" href="/assets/whats-new.css?v=2" />'
+JS_TAG = '<script src="/assets/whats-new.js?v=5" defer></script>'
 STRIP = '<div id="whats-new" hidden></div>'
 
 changed = []

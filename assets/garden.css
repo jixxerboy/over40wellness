@@ -1,0 +1,14 @@
+/* Daily Garden Plots (assets/garden.js). Shares the level tabs, buttons and messages with sudoku.css */
+#garden-app { max-width: 480px; margin: 0 auto; user-select: none; -webkit-user-select: none; }
+.gp-levels { grid-template-columns: repeat(3, 1fr); }
+.gp-board { display: grid; border: 3px solid #1A1A1A; border-radius: 8px; overflow: hidden; aspect-ratio: 1 / 1; background: #1A1A1A; }
+.gp-cell { position: relative; margin: 0; padding: 0; border: 0 solid #1A1A1A; cursor: pointer; aspect-ratio: 1 / 1; min-width: 0; display: flex; align-items: center; justify-content: center; font: inherit; }
+.gp-mark { font-size: clamp(0.95rem, 5vw, 1.6rem); line-height: 1; }
+.gp-cross .gp-mark { color: rgba(0, 0, 0, 0.38); font-weight: 700; font-size: clamp(0.8rem, 3.8vw, 1.2rem); }
+.gp-flower .gp-mark { filter: drop-shadow(0 1px 1px rgba(0,0,0,0.25)); }
+.gp-cell.gp-bad::before { content: ""; position: absolute; inset: 3px; border: 3px solid #C62828; border-radius: 50%; }
+.gp-cell.gp-wrong::after { content: ""; position: absolute; left: 15%; right: 15%; top: 50%; height: 3px; background: #C62828; transform: rotate(-45deg); border-radius: 2px; }
+.gp-cell:focus-visible { outline: 3px solid #3B6D11; outline-offset: -3px; z-index: 1; }
+@media (hover: hover) { .gp-cell:hover { filter: brightness(0.95); } }
+.gp-hint { text-align: center; font-size: 0.88rem; color: #5F6368; margin: 0.7rem 0 0; }
+.gp-tools { grid-template-columns: repeat(3, 1fr); }
