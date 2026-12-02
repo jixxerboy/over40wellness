@@ -53,6 +53,14 @@
   status = 302
   force = true
 
+# Short easy-to-type address for TikTok/videos (links there aren't clickable). Goes to our review page,
+# whose "Check price" buttons carry the affiliate link. Added 2 Dec 2026.
+[[redirects]]
+  from = "/pillow"
+  to = "/reviews/derila-ergo-pillow.html"
+  status = 302
+  force = true
+
 # Derila Ergo — TikTok (bio link / video captions). Added 1 Dec 2026.
 [[redirects]]
   from = "/go/derila-ergo-tiktok"
