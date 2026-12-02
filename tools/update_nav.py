@@ -11,7 +11,7 @@ import glob, os, re
 
 SITE = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 SKIP = {"index.html", "optin-page.html", "google180f05ff848d90d3.html"}
-CSS_TAG = '<link rel="stylesheet" href="/assets/site-nav.css" />'
+CSS_TAG = '<link rel="stylesheet" href="/assets/site-nav.css?v=2" />'
 JS_TAG = '<script src="/assets/site-nav.js" defer></script>'
 
 home = open(os.path.join(SITE, "index.html")).read()

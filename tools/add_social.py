@@ -11,7 +11,7 @@ import glob, os, re
 
 SITE = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 SKIP = {"optin-page.html", "google180f05ff848d90d3.html"}
-CSS_TAG = '<link rel="stylesheet" href="/assets/site-social.css" />'
+CSS_TAG = '<link rel="stylesheet" href="/assets/site-social.css?v=2" />'
 
 ICONS = {
     "Facebook": ("https://www.facebook.com/profile.php?id=61591034260795",
@@ -26,7 +26,7 @@ ICONS = {
 
 links = "\n".join(
     f'      <a href="{url}" target="_blank" rel="noopener" aria-label="Over 40 Wellness on {name}" title="{name}">'
-    f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{path}"/></svg></a>'
+    f'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="{path}"/></svg></a>'
     for name, (url, path) in ICONS.items())
 BLOCK = f'<div class="footer-social">\n      <span class="fs-label">Follow us</span>\n{links}\n    </div>'
 
