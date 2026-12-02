@@ -1,0 +1,40 @@
+/* Daily Sudoku (assets/sudoku.js) */
+#sudoku-app { max-width: 500px; margin: 0 auto; user-select: none; -webkit-user-select: none; }
+.sd-levels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.35rem; margin-bottom: 0.8rem; }
+.sd-levels button { font: inherit; font-size: 0.9rem; font-weight: 600; padding: 0.55rem 0.2rem; border: 1px solid #cfd8c4; background: #fff; color: #3B6D11; border-radius: 8px; cursor: pointer; }
+.sd-levels button.on { background: #3B6D11; color: #fff; border-color: #3B6D11; }
+.sd-status { display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; color: #5F6368; margin-bottom: 0.5rem; gap: 0.5rem; flex-wrap: wrap; }
+.sd-timer { font-variant-numeric: tabular-nums; font-weight: 600; color: #1A1A1A; }
+.sd-board { display: grid; grid-template-columns: repeat(9, 1fr); border: 2.5px solid #1A1A1A; border-radius: 6px; overflow: hidden; aspect-ratio: 1 / 1; background: #fff; }
+.sd-cell { position: relative; border: 0; margin: 0; padding: 0; background: #fff; font: inherit; font-size: clamp(1.15rem, 5.4vw, 1.7rem); font-weight: 600; color: #3B6D11; cursor: pointer; display: flex; align-items: center; justify-content: center; aspect-ratio: 1 / 1; min-width: 0; border-right: 1px solid #C9CFC4; border-bottom: 1px solid #C9CFC4; }
+.sd-cell:nth-child(9n) { border-right: 0; }
+.sd-cell:nth-child(n+73) { border-bottom: 0; }
+.sd-cell.sd-br { border-right: 2.5px solid #1A1A1A; }
+.sd-cell.sd-bb { border-bottom: 2.5px solid #1A1A1A; }
+.sd-cell.sd-given { color: #1A1A1A; font-weight: 700; }
+.sd-cell.sd-peer { background: #F4FAF0; }
+.sd-cell.sd-same { background: #DCEBC8; }
+.sd-cell.sd-sel { background: #BFDA9C; }
+.sd-cell.sd-clash { color: #C62828; }
+.sd-cell.sd-wrong { background: #FBE3E3; color: #C62828; }
+.sd-cell:focus-visible { outline: 3px solid #639922; outline-offset: -3px; }
+.sd-notes { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); width: 100%; height: 100%; padding: 2px; font-size: clamp(0.5rem, 2.1vw, 0.72rem); font-weight: 600; color: #5F6368; line-height: 1; }
+.sd-notes span { display: flex; align-items: center; justify-content: center; }
+.sd-pad { display: grid; grid-template-columns: repeat(9, 1fr); gap: 0.3rem; margin-top: 0.9rem; }
+.sd-num { font: inherit; font-size: 1.35rem; font-weight: 700; padding: 0.55rem 0; border: 1px solid #cfd8c4; border-radius: 8px; background: #F4FAF0; color: #1A1A1A; cursor: pointer; }
+.sd-num:active { background: #BFDA9C; }
+.sd-num.sd-done { opacity: 0.3; }
+.sd-tools { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.35rem; margin-top: 0.6rem; }
+.sd-tools button { font: inherit; font-size: 0.85rem; font-weight: 600; padding: 0.6rem 0.2rem; border: 1px solid #cfd8c4; border-radius: 8px; background: #fff; color: #1A1A1A; cursor: pointer; }
+.sd-tools button.on { background: #3B6D11; color: #fff; border-color: #3B6D11; }
+.sd-tools-small { display: flex; justify-content: center; gap: 1.2rem; margin-top: 0.9rem; }
+.sd-link, .sd-tools-small button { background: none !important; border: 0 !important; padding: 0 !important; font: inherit; font-size: 0.82rem !important; font-weight: 500 !important; color: #5F6368 !important; text-decoration: underline; cursor: pointer; }
+.sd-message { min-height: 1.5rem; margin-top: 0.8rem; font-size: 0.95rem; text-align: center; }
+.sd-message.ok { color: #3B6D11; }
+.sd-message.warn { color: #C62828; }
+.sd-message.win { background: #EAF3DE; border-left: 4px solid #3B6D11; border-radius: 10px; padding: 0.9rem 1rem; text-align: left; color: #1A1A1A; }
+.sd-message.win .sd-link { color: #3B6D11 !important; font-weight: 700 !important; font-size: 0.95rem !important; }
+@media (hover: hover) { .sd-cell:hover:not(.sd-sel) { background: #EAF3DE; } .sd-num:hover { background: #EAF3DE; } }
+.sd-newday { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; flex-wrap: wrap; background: #FFF6DB; border: 1px solid #F0D98A; border-radius: 10px; padding: 0.7rem 0.9rem; margin-bottom: 0.8rem; font-size: 0.92rem; font-weight: 600; }
+.sd-newday[hidden] { display: none; }
+.sd-newday button { font: inherit; font-size: 0.9rem; font-weight: 700; background: #3B6D11; color: #fff; border: 0; border-radius: 6px; padding: 0.5rem 0.9rem; cursor: pointer; }
