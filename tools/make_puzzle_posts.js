@@ -140,7 +140,10 @@ How long did it take you? 👇 Answer tomorrow!
 `;
 }
 
+module.exports = { gardenGrid, balanceGrid, niceDate, addDays, ukToday, LOGO, Garden, Balance, CHROME, OUT_ROOT };
+
 // ---------- run ----------
+if (require.main === module) {
 const start = process.argv[2] || ukToday();
 const days = parseInt(process.argv[3] || "1", 10);
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "o40-puzzle-posts-"));
@@ -158,3 +161,4 @@ for (let d = 0; d < days; d++) {
   console.log("made", path.relative(path.resolve(SITE, ".."), out));
 }
 fs.rmSync(tmp, { recursive: true, force: true });
+}
