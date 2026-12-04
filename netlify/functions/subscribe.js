@@ -1,3 +1,23 @@
+// Adds a tag (creating it in Systeme.io the first time) to a contact. Never stops the sign-up if it fails.
+async function addTag(API_KEY, email, contactId, tagName) {
+  try {
+    const h = { 'Content-Type': 'application/json', 'X-API-Key': API_KEY };
+    if (!contactId) {
+      const s = await (await fetch(`https://api.systeme.io/api/contacts?email=${encodeURIComponent(email)}`, { headers: h })).json();
+      contactId = s.items && s.items[0] && s.items[0].id;
+    }
+    if (!contactId) return;
+    const t = await (await fetch(`https://api.systeme.io/api/tags?query=${encodeURIComponent(tagName)}`, { headers: h })).json();
+    let tag = (t.items || []).find(x => x.name === tagName);
+    if (!tag) tag = await (await fetch('https://api.systeme.io/api/tags', { method: 'POST', headers: h, body: JSON.stringify({ name: tagName }) })).json();
+    if (!tag || !tag.id) return;
+    const r = await fetch(`https://api.systeme.io/api/contacts/${contactId}/tags`, { method: 'POST', headers: h, body: JSON.stringify({ tagId: tag.id }) });
+    console.log('Tag', tagName, 'status', r.status);
+  } catch (e) {
+    console.log('Could not add tag:', e.message);
+  }
+}
+
 exports.handler = async function(event) {
   if (event.httpMethod !== 'POST') {
     return { statusCode: 405, body: 'Method Not Allowed' };
@@ -11,7 +31,10 @@ exports.handler = async function(event) {
     return { statusCode: 400, body: JSON.stringify({ error: 'Invalid JSON' }) };
   }
 
-  const { email, firstName } = body;
+  const { email, firstName, source } = body;
+  // source "puzzle-pack" = Friday Puzzle Pack sign-up box on the puzzle pages -> tag the contact so Simon can email that list
+  const TAGS = { 'puzzle-pack': 'puzzle-pack' };
+  const tagName = TAGS[source];
   const nameParts = (firstName || '').trim().split(/\s+/);
   const first = nameParts[0] || '';
   const last = nameParts.slice(1).join(' ') || '';
@@ -39,6 +62,7 @@ exports.handler = async function(event) {
     if (res.status === 201 || res.status === 409 || res.ok) {
       const responseData = await res.json().catch(() => ({}));
       console.log('Systeme.io success response:', JSON.stringify(responseData));
+      if (tagName) await addTag(API_KEY, email, responseData.id, tagName);
       return {
         statusCode: 200,
         headers: { 'Content-Type': 'application/json' },
@@ -66,6 +90,7 @@ exports.handler = async function(event) {
       } catch (e) {
         console.log('Could not update existing contact:', e.message);
       }
+      if (tagName) await addTag(API_KEY, email, null, tagName);
       return {
         statusCode: 200,
         headers: { 'Content-Type': 'application/json' },

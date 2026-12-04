@@ -103,44 +103,44 @@ function shoot(html, outPng, tmp) {
     "--screenshot=" + outPng, "file://" + f], { stdio: "ignore" });
 }
 
+// Approved 3 Dec 2026 (Simon): every puzzle post starts with WHY we post puzzles.
+// Study: Brooker et al. 2019, PROTECT study, 19,078 adults aged 50-93 (an association, not proof).
+// Keep the soft wording: "scored better", "not a magic cure". Never say puzzles improve memory or prevent dementia.
+const WHY = "🧩 Why do we post puzzles? In a study of over 19,000 adults aged 50 and over, people who did word or number puzzles more often scored better on memory and thinking tests. It's not a magic cure, but it's an easy daily habit that works best alongside exercise, good sleep and a decent diet. Have a go and tell us how you got on!";
+const TAGS = "#puzzle #dailypuzzle #logicpuzzle #brainteaser #over40 #over50";
+
 function captions(date) {
   return `# Puzzle posts for ${niceDate(date)}
 
-Post the **puzzle** pictures on this date (they match the site's Easy puzzles for this day).
-Post the **answer** pictures the NEXT day, together with that day's puzzle.
-Put the link in the **first comment**, not in the post (Facebook shows link posts to fewer people).
-Wording rule: "a daily challenge to keep your mind busy". Never say puzzles improve memory or prevent dementia.
+Post each puzzle picture ON this date (it matches the site's Easy puzzle for this day). One picture per post.
+Same text on Facebook AND Instagram. Every post starts with the "Why do we post puzzles?" paragraph.
+Times: Garden Plots 08:30, Balance 12:30. Never boost.
 
-## Garden Plots: post text
-🌼 Today's puzzle: can you solve it?
+## Garden Plots (08:30) · picture: garden-puzzle.png
+${WHY}
 
-Plant one flower in every row, every column and every coloured plot. No two flowers can touch, not even corner to corner.
+🌼 New daily puzzle! Can you solve today's Garden Plots? Plant one flower in every row, every column and every coloured plot. No two flowers can touch, not even corner to corner.
 
-Tell us your time in the comments 👇 (no peeking at the answer, it's up tomorrow!)
+Tell us your time in the comments 👇
 
-#puzzle #dailypuzzle #logicpuzzle #brainteaser #over40 #over50
+Play free, no sign-up, with Medium and Hard levels too: over40wellness.com/puzzles
 
-**First comment:** Play it free (no sign-up), with Medium and Hard levels too: https://over40wellness.com/puzzles/garden-plots.html
+${TAGS}
 
-## Balance: post text
-🟢🟧 Today's puzzle: can you solve it?
+## Balance (12:30) · picture: balance-puzzle.png
+${WHY}
 
-Fill every square green or orange. Each row and column needs the same number of each, and never three of the same colour in a row.
+🟢 New daily puzzle! Can you solve today's Balance? Fill every square green or orange. Every row and column has the same number of each, and never three of the same colour in a row.
 
-How long did it take you? 👇 Answer tomorrow!
+Tell us your time in the comments 👇
 
-#puzzle #dailypuzzle #logicpuzzle #brainteaser #over40 #over50
+Play free, no sign-up, with Medium and Hard levels too: over40wellness.com/puzzles
 
-**First comment:** Play it free (no sign-up), with harder levels too: https://over40wellness.com/puzzles/balance.html
-
-## Next day: answer post text
-✅ Yesterday's answer! Did you get it? Today's puzzle is in the next picture 👉
-
-**First comment:** All our free daily puzzles: https://over40wellness.com/puzzles/
+${TAGS}
 `;
 }
 
-module.exports = { gardenGrid, balanceGrid, niceDate, addDays, ukToday, LOGO, Garden, Balance, CHROME, OUT_ROOT };
+module.exports = { WHY, TAGS, gardenGrid, balanceGrid, niceDate, addDays, ukToday, LOGO, Garden, Balance, CHROME, OUT_ROOT };
 
 // ---------- run ----------
 if (require.main === module) {

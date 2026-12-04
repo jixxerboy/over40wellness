@@ -288,6 +288,44 @@ index = head(
 
 """ + BOTTOM
 
+# Friday Puzzle Pack sign-up box (added 4 Dec 2026). The PDF is made by tools/make_puzzle_pack.js.
+PACK_BOX = """
+  <section class="pack-box" id="puzzle-pack">
+    <div class="pack-card">
+      <img src="/images/puzzle-pack-cover.png" alt="The Friday Puzzle Pack cover" width="130" height="115" loading="lazy" />
+      <div>
+        <div class="pack-intro">
+          <span class="tag">Free every Friday</span>
+          <h2>Get the Friday Puzzle Pack</h2>
+          <ul>
+            <li><b>7 printable puzzles</b> in big print, easy to hard</li>
+            <li>Puzzles you <b>won't find</b> on the website</li>
+            <li>This week's <b>Myth Buster</b>, and all the answers</li>
+          </ul>
+        </div>
+        <form class="pack-form" id="packForm">
+          <input name="fname" type="text" placeholder="First name" autocomplete="given-name" aria-label="First name" />
+          <input name="email" type="email" placeholder="Email address" required autocomplete="email" aria-label="Email address" />
+          <button type="submit">Send me the puzzle pack</button>
+          <p class="pack-small">One email a week. Unsubscribe any time. <a href="/privacy.html">Privacy</a></p>
+        </form>
+        <div class="pack-done" id="packDone">
+          <h2>You're in! 🎉</h2>
+          <p>Here's this week's pack. Print it out, grab a pen and enjoy. The next one arrives on Friday.</p>
+          <a class="dl" href="/puzzle-pack/latest.pdf" download>Download this week's pack</a>
+        </div>
+      </div>
+    </div>
+  </section>
+"""
+PACK_HEAD = '  <link rel="stylesheet" href="/assets/puzzle-pack.css?v=1" />\n'
+PACK_JS = '  <script src="/assets/puzzle-pack.js?v=1" defer></script>\n'
+def add_pack(page):
+    page = page.replace("</head>", PACK_HEAD + "</head>", 1)
+    page = page.replace("  <footer>", PACK_BOX + "\n  <footer>", 1)
+    return page.replace("</body>", PACK_JS + "</body>", 1)
+sudoku, index, balance, garden = (add_pack(x) for x in (sudoku, index, balance, garden))
+
 os.makedirs(os.path.join(SITE, "puzzles"), exist_ok=True)
 open(os.path.join(SITE, "puzzles", "sudoku.html"), "w").write(sudoku)
 open(os.path.join(SITE, "puzzles", "index.html"), "w").write(index)
