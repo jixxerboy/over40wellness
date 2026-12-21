@@ -83,9 +83,70 @@
     .puzzle-card.soon .puzzle-icon { background: #fff; color: var(--text-muted); }
     @media (max-width: 640px) { .puzzle-grid { grid-template-columns: 1fr; } .game-wrap { padding: 1.1rem 0.6rem 0.5rem; } }
   </style>
-  <link rel="stylesheet" href="/assets/site-nav.css?v=2" />
+  <link rel="stylesheet" href="/assets/site-nav.css?v=3" />
   <link rel="stylesheet" href="/assets/site-social.css?v=2" />
   <link rel="stylesheet" href="/assets/whats-new.css?v=2" />
+
+  <style>
+    .ph { position: relative; overflow: hidden; background: radial-gradient(120% 140% at 80% 0%, #2E6B3A 0%, #17432A 45%, #0F2E1D 100%); color: #fff; }
+    .ph.plain { background: linear-gradient(150deg, #3B6D11 0%, #27500A 100%); }
+    .ph-inner { max-width: 1000px; margin: 0 auto; padding: 3rem 1.5rem 3.2rem; display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 1.5rem; align-items: center; position: relative; z-index: 2; }
+    .ph .date { display: inline-block; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.25); border-radius: 999px; padding: 0.3rem 0.9rem; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.02em; margin-bottom: 1rem; }
+    .ph h1 { font-size: clamp(2rem, 4.6vw, 3rem); line-height: 1.12; font-weight: 800; margin: 0 0 0.8rem; color: #fff; }
+    .ph h1 em { font-style: normal; color: #FFD66B; }
+    .ph p.lead { font-size: 1.1rem; color: rgba(255,255,255,0.88); max-width: 520px; margin: 0 0 1.4rem; }
+    .ph .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.6rem; }
+    .ph .chips span { background: rgba(255,255,255,0.1); border-radius: 8px; padding: 0.35rem 0.75rem; font-size: 0.88rem; }
+    .ph .go { display: inline-block; background: #FFD66B; color: #17432A; font-weight: 800; padding: 0.85rem 1.6rem; border-radius: 10px; font-size: 1.02rem; box-shadow: 0 6px 18px rgba(0,0,0,0.25); }
+    .ph .go:hover { background: #FFE08E; }
+    .ph .char { text-align: center; }
+    .ph .char img { width: 100%; max-width: 300px; height: auto; filter: drop-shadow(0 18px 22px rgba(0,0,0,0.35)); animation: bob 4s ease-in-out infinite; }
+    @keyframes bob { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-10px) rotate(2deg); } }
+    .snow { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+    .snow i { position: absolute; top: -20px; color: rgba(255,255,255,0.75); font-style: normal; animation: fall linear infinite; }
+    @keyframes fall { to { transform: translateY(520px) rotate(200deg); } }
+    @media (prefers-reduced-motion: reduce) { .ph .char img, .snow i { animation: none; } .snow { display: none; } }
+
+    .pz-wrap { max-width: 1000px; margin: -1.6rem auto 0; padding: 0 1.5rem 2.5rem; position: relative; z-index: 3; }
+    .pz-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; }
+    .pz { background: #fff; border-radius: 16px; box-shadow: 0 10px 30px rgba(20,50,30,0.12); overflow: hidden; display: flex; flex-direction: column; transition: transform .15s, box-shadow .15s; color: inherit; }
+    .pz:hover { transform: translateY(-4px); box-shadow: 0 16px 36px rgba(20,50,30,0.18); }
+    .pz .pv { height: 170px; display: flex; align-items: center; justify-content: center; }
+    .pz.s .pv { background: linear-gradient(135deg, #E7EEF8, #C9D8F0); }
+    .pz.b .pv { background: linear-gradient(135deg, #FBEADB, #F4D3B5); }
+    .pz.g .pv { background: linear-gradient(135deg, #EAF3DE, #CFE6B8); }
+    .pz .body { padding: 1.1rem 1.25rem 1.3rem; display: flex; flex-direction: column; flex: 1; }
+    .pz .kind { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+    .pz.s .kind { color: #3E5C8A; } .pz.b .kind { color: #A35F31; } .pz.g .kind { color: #3B6D11; }
+    .pz h2 { font-size: 1.3rem; margin: 0.25rem 0 0.4rem; }
+    .pz p { color: var(--text-muted); font-size: 0.93rem; margin: 0 0 0.9rem; flex: 1; }
+    .pz .meta { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 1rem; }
+    .pz .meta span { font-size: 0.78rem; background: #F2F4F1; border-radius: 6px; padding: 0.2rem 0.55rem; color: #444; }
+    .pz .btn { text-align: center; color: #fff; font-weight: 700; padding: 0.7rem 1rem; border-radius: 10px; }
+    .pz.s .btn { background: #3E5C8A; } .pz.b .btn { background: #C2662A; } .pz.g .btn { background: var(--green); }
+
+    .pv-sudoku { display: grid; grid-template-columns: repeat(3, auto); gap: 3px; background: #3E5C8A; padding: 3px; border-radius: 8px; transform: rotate(-4deg); box-shadow: 0 8px 16px rgba(30,50,90,0.25); }
+    .pv-sudoku div { display: grid; grid-template-columns: repeat(3, 14px); gap: 1px; background: #9DB1D3; }
+    .pv-sudoku span { width: 14px; height: 14px; background: #fff; font: 700 9px/14px 'Open Sans', sans-serif; text-align: center; color: #3E5C8A; }
+    .pv-balance { display: grid; grid-template-columns: repeat(4, 24px); gap: 5px; background: #fff; padding: 9px; border-radius: 12px; transform: rotate(3deg); box-shadow: 0 8px 16px rgba(120,60,20,0.2); }
+    .pv-balance span { width: 24px; height: 24px; border-radius: 50%; background: #F1EEE9; }
+    .pv-balance .g { background: #4E8A1E; } .pv-balance .o { background: #E8772E; border-radius: 6px; }
+    .pv-garden { display: grid; grid-template-columns: repeat(5, 26px); gap: 2px; padding: 5px; background: #fff; border-radius: 10px; transform: rotate(-3deg); box-shadow: 0 8px 16px rgba(40,80,20,0.2); }
+    .pv-garden span { width: 26px; height: 26px; border-radius: 4px; font-size: 15px; line-height: 26px; text-align: center; }
+    .pa { background: #F9D9E0; } .pb { background: #D6E9F7; } .pc { background: #FFF0B8; } .pd { background: #DDEFD0; } .pe { background: #E8DDF5; }
+
+    .why { max-width: 1000px; margin: 0 auto 2.5rem; padding: 0 1.5rem; }
+    .why-card { background: #F1E8F5; border-radius: 16px; padding: 1.6rem 1.8rem; display: grid; grid-template-columns: auto 1fr; gap: 1.4rem; align-items: center; }
+    .why-card .big { font-size: 2.6rem; font-weight: 800; color: #7A4E8C; line-height: 1; text-align: center; }
+    .why-card .big small { display: block; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.04em; margin-top: 0.3rem; }
+    .why-card h2 { font-size: 1.2rem; margin: 0 0 0.35rem; }
+    .why-card p { margin: 0; color: #4a3d52; font-size: 0.95rem; }
+    .why-card a { color: #7A4E8C; font-weight: 600; text-decoration: underline; }
+    .soon-line { text-align: center; color: var(--text-muted); font-size: 0.92rem; margin: -1rem auto 2rem; padding: 0 1.5rem; }
+    @media (max-width: 860px) { .pz-grid { grid-template-columns: 1fr; } .pz { flex-direction: row; } .pz .pv { width: 42%; height: auto; min-height: 170px; }  }
+    @media (max-width: 640px) { .ph-inner { grid-template-columns: 1fr; text-align: center; padding: 2.2rem 1.2rem 3rem; } .ph p.lead { margin-left: auto; margin-right: auto; } .ph .chips { justify-content: center; } .ph .char { order: -1; } .ph .char img { max-width: 170px; }
+      .pz { flex-direction: column; } .pz .pv { width: auto; min-height: 150px; height: 150px; } .why-card { grid-template-columns: 1fr; text-align: center; } }
+  </style>
   <link rel="stylesheet" href="/assets/puzzle-pack.css?v=1" />
 </head>
 <body>
@@ -97,6 +158,7 @@
         <li><a href="/reviews/">Reviews</a></li>
         <li><a href="/blog/">Blog</a></li>
         <li><a href="/recipes/">Recipes</a></li>
+        <li><a href="/puzzles/">Puzzles</a></li>
         <li class="dropdown">
           <button class="dropdown-trigger">Pillars <svg class="caret" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button>
           <ul class="dropdown-menu">
@@ -138,37 +200,68 @@
     </p>
   </div>
 
-  <div class="page-hero">
-    <h1>Puzzles</h1>
-    <p>A daily challenge to keep your mind busy. Free, no sign-up, and it works on your phone.</p>
+  <section class="ph" id="puzzlesHero">
+    <div class="snow" id="snow" aria-hidden="true"></div>
+    <div class="ph-inner">
+      <div>
+        <span class="date" id="todayDate">Today's puzzles</span>
+        <h1>Your daily <em>brain workout</em></h1>
+        <p class="lead">Three fresh puzzles every day, from gentle to properly tough. A few minutes with a cup of tea to keep your mind busy.</p>
+        <div class="chips"><span>✔ Free</span><span>✔ No sign-up</span><span>✔ Works on your phone</span><span>✔ New every day</span></div>
+        <a class="go" href="/puzzles/sudoku.html">Start with today's Sudoku →</a>
+      </div>
+      <div class="char"><img id="heroChar" src="/images/puzzles-brain-santa.png" alt="A cheerful cartoon brain in a Santa hat, waving" width="300" height="288" /></div>
+    </div>
+  </section>
+
+  <div class="pz-wrap">
+    <div class="pz-grid">
+      <a class="pz s" href="/puzzles/sudoku.html">
+        <div class="pv" aria-hidden="true"><div class="pv-sudoku"><div><span>5</span><span>3</span><span></span><span>6</span><span></span><span></span><span></span><span>9</span><span>8</span></div><div><span></span><span>7</span><span></span><span>1</span><span>9</span><span>5</span><span></span><span></span><span></span></div><div><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span>6</span><span></span></div><div><span>8</span><span></span><span></span><span>4</span><span></span><span></span><span>7</span><span></span><span></span></div><div><span></span><span>6</span><span></span><span>8</span><span></span><span>3</span><span></span><span>2</span><span></span></div><div><span></span><span></span><span>3</span><span></span><span></span><span>1</span><span></span><span></span><span>6</span></div><div><span></span><span>6</span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div><span></span><span></span><span></span><span>4</span><span>1</span><span>9</span><span></span><span>8</span><span></span></div><div><span>2</span><span>8</span><span></span><span></span><span></span><span>5</span><span></span><span>7</span><span>9</span></div></div></div>
+        <div class="body">
+          <span class="kind">Numbers</span>
+          <h2>Daily Sudoku</h2>
+          <p>The classic. Fill every row, column and box with 1 to 9.</p>
+          <div class="meta"><span>4 levels</span><span>Easy to Expert</span><span>5–20 min</span></div>
+          <span class="btn">Play today's Sudoku →</span>
+        </div>
+      </a>
+      <a class="pz b" href="/puzzles/balance.html">
+        <div class="pv" aria-hidden="true"><div class="pv-balance"><span class="g"></span><span class="e"></span><span class="e"></span><span class="o"></span><span class="e"></span><span class="g"></span><span class="o"></span><span class="e"></span><span class="e"></span><span class="g"></span><span class="e"></span><span class="e"></span><span class="o"></span><span class="e"></span><span class="e"></span><span class="g"></span></div></div>
+        <div class="body">
+          <span class="kind">Logic</span>
+          <h2>Daily Balance</h2>
+          <p>Fill the grid with green and orange so every row and column balances.</p>
+          <div class="meta"><span>3 levels</span><span>Pure logic</span><span>3–10 min</span></div>
+          <span class="btn">Play today's Balance →</span>
+        </div>
+      </a>
+      <a class="pz g" href="/puzzles/garden-plots.html">
+        <div class="pv" aria-hidden="true"><div class="pv-garden"><span class="pa"></span><span class="pa">🌼</span><span class="pb"></span><span class="pb"></span><span class="pb"></span><span class="pa"></span><span class="pc"></span><span class="pc"></span><span class="pb"></span><span class="pd">🌼</span><span class="pc"></span><span class="pc"></span><span class="pc">🌼</span><span class="pd"></span><span class="pd"></span><span class="pe">🌼</span><span class="pe"></span><span class="pc"></span><span class="pd"></span><span class="pd"></span><span class="pe"></span><span class="pe"></span><span class="pe"></span><span class="pe">🌼</span><span class="pd"></span></div></div>
+        <div class="body">
+          <span class="kind">Logic</span>
+          <h2>Daily Garden Plots</h2>
+          <p>One flower in every row, column and coloured plot, with no two touching.</p>
+          <div class="meta"><span>3 levels</span><span>6×6 to 9×9</span><span>5–15 min</span></div>
+          <span class="btn">Play today's Garden Plots →</span>
+        </div>
+      </a>
+    </div>
   </div>
 
-  <div class="puzzle-grid">
-    <div class="puzzle-card">
-      <div class="puzzle-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M9.2 3.5v17M14.8 3.5v17M3.5 9.2h17M3.5 14.8h17"/></svg></div>
-      <h2>Daily Sudoku</h2>
-      <p>A new puzzle every day at four levels, from Easy to a properly tough Expert.</p>
-      <a class="btn" href="/puzzles/sudoku.html">Play today's Sudoku →</a>
-    </div>
-    <div class="puzzle-card">
-      <div class="puzzle-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><circle cx="8.6" cy="8.6" r="2.4" fill="currentColor" stroke="none"/><rect x="13" y="13" width="4.6" height="4.6" rx="1" fill="#E8772E" stroke="none"/><circle cx="15.3" cy="8.6" r="2.2"/><rect x="6.4" y="13" width="4.6" height="4.6" rx="1"/></svg></div>
-      <h2>Daily Balance</h2>
-      <p>Fill the grid with green and orange so every row and column balances. Pure logic, three levels.</p>
-      <a class="btn" href="/puzzles/balance.html">Play today's Balance →</a>
-    </div>
-    <div class="puzzle-card">
-      <div class="puzzle-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M12 3.5v8.5h8.5M3.5 12H8v8.5"/><circle cx="16.2" cy="16.2" r="1.3" fill="currentColor"/><path d="M16.2 13.3v.6M16.2 18.5v.6M13.3 16.2h.6M18.5 16.2h.6"/></svg></div>
-      <h2>Daily Garden Plots</h2>
-      <p>Plant one flower in every row, column and coloured plot, with no two touching. Three levels.</p>
-      <a class="btn" href="/puzzles/garden-plots.html">Play today's Garden Plots →</a>
-    </div>
-    <div class="puzzle-card soon">
-      <div class="puzzle-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v4M12 16v4M4 12h4M16 12h4"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg></div>
-      <h2>More coming soon</h2>
-      <p>New daily puzzles are on the way, including a weekly crossword.</p>
-    </div>
-  </div>
+  <p class="soon-line">More daily puzzles are on the way, including a weekly crossword.</p>
 
+  <section class="why">
+    <div class="why-card">
+      <div class="big">19,000<small>ADULTS AGED 50+</small></div>
+      <div>
+        <h2>Why puzzles?</h2>
+        <p>In a large UK study, people who did word and number puzzles more often tended to score better on memory and thinking tests. It doesn't prove puzzles are the reason, and they're no magic cure, but they're an easy daily habit to enjoy alongside moving more, good sleep and a decent diet. <a href="/blog/brain-sharp-habits-over-40.html">More brain-friendly habits</a></p>
+      </div>
+    </div>
+  </section>
+
+  <script src="/assets/puzzles-home.js?v=1" defer></script>
 
   <section class="pack-box" id="puzzle-pack">
     <div class="pack-card">

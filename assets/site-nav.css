@@ -19,7 +19,9 @@ nav {
 .logo { font-size: 1.2rem; font-weight: 700; color: var(--green); letter-spacing: -0.3px; display: flex; align-items: center; gap: 0.5rem; text-decoration: none; }
 .logo img { height: 34px; width: auto; display: block; }
 .logo-text span { color: var(--text); font-weight: 400; }
-.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links { display: flex; align-items: center; gap: 1.6rem; list-style: none; }
+.nav-links a, .nav-links .dropdown-trigger { white-space: nowrap; }
+@media (max-width: 1150px) { .nav-links { gap: 1.1rem; } }
 .nav-links a { font-size: 0.9rem; font-weight: 500; color: var(--text-muted); transition: color 0.2s; }
 .nav-links a:hover { color: var(--green); }
 .nav-cta {

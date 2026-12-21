@@ -53,9 +53,104 @@
     @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
     .post-img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 10px; margin: 0.4rem 0 1.6rem; display: block; }
   </style>
-  <link rel="stylesheet" href="/assets/site-nav.css?v=2" />
+  <link rel="stylesheet" href="/assets/site-nav.css?v=3" />
   <link rel="stylesheet" href="/assets/site-social.css?v=2" />
   <link rel="stylesheet" href="/assets/whats-new.css?v=2" />
+  <script type="application/ld+json" id="o40-schema">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://over40wellness.com/#org",
+      "name": "Over 40 Wellness",
+      "url": "https://over40wellness.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://over40wellness.com/images/logo.png"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://over40wellness.com/blog/why-you-cant-sleep-after-40.html#article",
+      "mainEntityOfPage": "https://over40wellness.com/blog/why-you-cant-sleep-after-40.html",
+      "headline": "Why You Can't Sleep After 40 (And What Actually Helps)",
+      "description": "Sleep changes dramatically after 40. Here's why it happens and the practical fixes that actually make a difference — no sleeping pills required.",
+      "image": "https://over40wellness.com/images/blog/why-you-cant-sleep-after-40.jpg",
+      "datePublished": "2026-06-22",
+      "dateModified": "2026-06-22",
+      "articleSection": "Sleep & Recovery",
+      "inLanguage": "en",
+      "author": {
+        "@id": "https://over40wellness.com/#org"
+      },
+      "publisher": {
+        "@id": "https://over40wellness.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://over40wellness.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://over40wellness.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Why You Can't Sleep After 40 (And What Actually Helps)"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://over40wellness.com/blog/why-you-cant-sleep-after-40.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why can't I sleep after 40?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sleep naturally gets lighter with age. Lower melatonin, stress hormones that stay high in the evening, and your body struggling to cool down at night can all make it harder."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What's the best bedroom temperature for sleep?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Around 16 to 18°C is often suggested. A lighter duvet than you think you need can help too."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does screen light affect sleep?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Bright light in the evening holds back melatonin, the hormone that tells your body it's night. Dimming lights and screens for the last hour or two before bed helps."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What should I try first for better sleep after 40?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Dim your lights and screens by 9pm, keep the bedroom cool, and get up at the same time every morning, including weekends."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
 </head>
 <body>
   <nav>
@@ -66,6 +161,7 @@
         <li><a href="/reviews/">Reviews</a></li>
         <li><a href="/blog/">Blog</a></li>
         <li><a href="/recipes/">Recipes</a></li>
+        <li><a href="/puzzles/">Puzzles</a></li>
         <li class="dropdown">
           <button class="dropdown-trigger">Pillars <svg class="caret" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button>
           <ul class="dropdown-menu">
@@ -158,6 +254,20 @@
     </ul>
     <p>Sleep after 40 requires more intentionality than it did at 25. But it's absolutely fixable — and when you get it right, the improvement in energy, mood, and mental clarity is immediate and significant.</p>
 
+    <!-- o40-faq -->
+    <section class="faq" id="faq">
+      <style>.faq{margin:2.6rem 0 1rem;padding-top:1.6rem;border-top:1px solid var(--border)}.faq h2{margin-top:0}.faq h3{font-size:1.05rem;font-weight:700;margin:1.4rem 0 .4rem}.faq p{margin-bottom:.8rem}</style>
+      <h2>Quick answers</h2>
+      <h3>Why can't I sleep after 40?</h3>
+      <p>Sleep naturally gets lighter with age. Lower melatonin, stress hormones that stay high in the evening, and your body struggling to cool down at night can all make it harder.</p>
+      <h3>What's the best bedroom temperature for sleep?</h3>
+      <p>Around 16 to 18°C is often suggested. A lighter duvet than you think you need can help too.</p>
+      <h3>Does screen light affect sleep?</h3>
+      <p>Yes. Bright light in the evening holds back melatonin, the hormone that tells your body it's night. Dimming lights and screens for the last hour or two before bed helps.</p>
+      <h3>What should I try first for better sleep after 40?</h3>
+      <p>Dim your lights and screens by 9pm, keep the bedroom cool, and get up at the same time every morning, including weekends.</p>
+    </section>
+    <!-- /o40-faq -->
     <div style="background: var(--green-pale, #F4FAF0); border: 1px solid var(--border, #E0E0E0); border-radius: 10px; padding: 1.1rem 1.4rem; margin: 2rem 0 0;">
       <p style="margin:0;"><strong>Looking for a melatonin-free option?</strong> I've looked closely at Sleep Revive, a night-time capsule with valerian, lemon balm, L-theanine and magnesium. <a href="/reviews/sleep-revive-review.html" style="color: var(--green, #3B6D11); font-weight: 600; text-decoration: underline;">Read my Sleep Revive review →</a></p>
     </div>
